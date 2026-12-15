@@ -31,7 +31,7 @@ section{padding:74px 0}
 .topbar-address{font-weight:600;letter-spacing:.02em;color:#E7EEF8}
 .topbar-address{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .topbar-contacts{white-space:nowrap;min-width:0;max-width:100%}
-.topbar a{color:var(--gold2);font-weight:800}
+.topbar a{color:var(--gold2);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .topbar a:hover{color:#fff}
 header.site-header{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,#081426,#0D2440 60%,#081426);box-shadow:0 2px 18px rgba(0,0,0,.35);border-bottom:2px solid var(--gold)}
 .navbar{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}
