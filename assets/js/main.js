@@ -15,21 +15,14 @@
   function isMobileDevice() { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900); }
   function waUrlFor(text) {
     var num = CFG.whatsappNumber || "";
-    if (isMobileDevice()) return "https://api.whatsapp.com/send?phone=" + num + "&text=" + encodeURIComponent(text);
+    // Phones: WhatsApp app scheme directly — opens the app immediately,
+    // no browser landing page/alert in between. Desktop: wa.me web link.
+    if (isMobileDevice()) return "whatsapp://send/?phone=" + num + "&text=" + encodeURIComponent(text) + "&type=phone_number&app_absent=0";
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
   }
-  // Smart WhatsApp open: on phones try the whatsapp:// app scheme FIRST (opens the app
-  // directly, no "Open app?" landing page); if the app didn't take over within ~2s
-  // (not installed / blocked), fall back to the web link. Desktop uses wa.me directly.
   function openWhatsApp(text) {
-    var num = CFG.whatsappNumber || "";
     if (!isMobileDevice()) { window.open(waUrlFor(text), "_blank", "noopener"); return; }
-    var appUrl = "whatsapp://send?phone=" + num + "&text=" + encodeURIComponent(text);
-    var done = false;
-    function onHide() { done = true; }
-    document.addEventListener("visibilitychange", function h() { if (document.hidden) { done = true; document.removeEventListener("visibilitychange", h); } });
-    try { window.location.href = appUrl; } catch (e) {}
-    setTimeout(function () { if (!done && document.visibilityState === "visible") window.location.href = waUrlFor(text); }, 2000);
+    window.location.href = waUrlFor(text);
   }
   var waLinks = $$(".wa-link");
   waLinks.forEach(function (a) {
