@@ -11,8 +11,19 @@
   $$("[data-address]").forEach(function (el) { if (CFG.addressLines) el.innerHTML = CFG.addressLines.map(esc).join("<br>"); });
   $$("[data-phone]").forEach(function (el) { el.textContent = CFG.phoneDisplay; el.setAttribute("href", CFG.phoneHref); });
   $$("[data-email]").forEach(function (el) { el.textContent = CFG.email; el.setAttribute("href", "mailto:" + CFG.email); });
+  function isMobileDevice() { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900); }
+  function waUrlFor(text) {
+    var num = CFG.whatsappNumber || "";
+    if (isMobileDevice()) return "https://api.whatsapp.com/send?phone=" + num + "&text=" + encodeURIComponent(text);
+    return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+  }
   var waLinks = $$(".wa-link");
-  waLinks.forEach(function (a) { var t = a.getAttribute("data-text") || "Hello, I would like to enquire about your minerals."; a.href = "https://wa.me/" + (CFG.whatsappNumber || "") + "?text=" + encodeURIComponent(t); a.target = "_blank"; a.rel = "noopener"; });
+  waLinks.forEach(function (a) { var t = a.getAttribute("data-text") || "Hello, I would like to enquire about your minerals."; a.href = waUrlFor(t); a.target = "_blank"; a.rel = "noopener"; });
+  var waToggle = $("#wa-toggle"), waWidget = $("#wa-widget");
+  if (waToggle && waWidget) waToggle.addEventListener("click", function () {
+    var open = waWidget.classList.toggle("open");
+    waToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
 
   /* Mobile nav */
   var toggle = $(".nav-toggle"), nav = $(".main-nav");
@@ -217,7 +228,7 @@
       });
       if (files.length) lines.push("Documents: " + files.join(", ") + " (I will resend the files here in WhatsApp)");
       var text = lines.join("\n");
-      var waUrl = "https://wa.me/" + (CFG.whatsappNumber || "") + "?text=" + encodeURIComponent(text);
+      var waUrl = waUrlFor(text);
       var mailUrl = "mailto:" + (CFG.email || "") + "?subject=" + encodeURIComponent("Website inquiry " + saved.ref) + "&body=" + encodeURIComponent(text);
       msg.className = "form-msg ok";
       msg.innerHTML = "✓ Thank you! Your inquiry <strong>" + esc(saved.ref) + "</strong> is ready — opening WhatsApp to send it directly to us. " +
