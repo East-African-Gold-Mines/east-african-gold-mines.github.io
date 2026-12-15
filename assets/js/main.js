@@ -219,10 +219,11 @@
       var phoneDigits = String(data.phone || "").replace(/[\s+\-()]/g, "");
       if (data.phone && (!/^\d+$/.test(phoneDigits) || phoneDigits.length < 9 || phoneDigits.length > 15)) { fail("Please enter a real phone / WhatsApp number including country code, e.g. +27 12 345 6789.", "phone"); return; }
       if (form.id === "buyer-form") {
+        if (String(data.name || "").trim().split(/\s+/).filter(Boolean).length < 2) { fail("Please enter your FULL name — first and last name, e.g. Jordan Smith.", "name"); return; }
         if ((data.company || "").length < 3) { fail("Please enter your real company name as registered.", "company"); return; }
         if ((data.country || "").length < 2) { fail("Please enter your country of company registration.", "country"); return; }
         if (!data.minerals || !data.minerals.length) { fail("Please tick at least one mineral you are interested in: Raw Gold Dust, Nuggets or Dore Bars.", "minerals"); return; }
-        if (!fileObjs.length) { fail("Please attach your KYC document(s) — company registration / company documents (PDF or photo, max 10MB each).", "kyc"); return; }
+        if (!fileObjs.length) { fail("Please attach at least one legal document — e.g. company registration certificate, valid ID, passport, driving licence or residence document (PDF/photo, max 10MB each).", "kyc"); return; }
         for (var fi = 0; fi < fileObjs.length; fi++) {
           var fo = fileObjs[fi];
           if (!/\.(pdf|jpg|jpeg|png|doc|docx)$/i.test(fo.name)) { fail("Document '" + fo.name + "' is not allowed — please attach PDF, JPG, PNG or DOC files.", "kyc"); return; }
@@ -259,7 +260,7 @@
         var v = data[k]; if (v === "" || v == null) return;
         lines.push(k + ": " + (Array.isArray(v) ? v.join(", ") : v));
       });
-      if (files.length) lines.push("Documents: " + files.join(", ") + " (I will resend the files here in WhatsApp)");
+      if (files.length) lines.push("Legal document(s) attached: " + files.join(", ") + " (I am sending the document files here in WhatsApp now)");
       var text = lines.join("\n");
       var waUrl = waUrlFor(text);
       var mailUrl = "mailto:" + (CFG.email || "") + "?subject=" + encodeURIComponent("Website inquiry " + saved.ref) + "&body=" + encodeURIComponent(text);
