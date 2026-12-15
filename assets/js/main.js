@@ -235,7 +235,6 @@
         if (!qm || parseFloat(qm[1]) <= 0) { fail("Please enter a valid quantity, e.g. 25 kg or 2 MT.", "quantity"); return; }
         if ((data.destination || "").length < 3) { fail("Please enter your city / country.", "destination"); return; }
       }
-      if (data.website_company && !/^[^\s]+\.[^\s]+$/.test(String(data.website_company).replace(/^https?:\/\//i, ""))) { fail("Company website looks incorrect — please enter a valid website or leave it blank.", "website_company"); return; }
       data.type = form.id; data.files = files;
       var saved = saveInquiry(data);
       // Email a copy automatically to the seller via FormSubmit AJAX (gyanijordan@gmail.com).
