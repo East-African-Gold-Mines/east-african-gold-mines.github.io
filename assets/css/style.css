@@ -198,7 +198,7 @@ footer a:hover{color:var(--gold2)}
 .wa-opt strong{display:block;font-size:15px}
 .wa-opt small{display:block;color:var(--gold2);font-weight:700;font-size:13px;margin-top:2px}
 .wa-opt:hover{background:#14504C}
-.wa-float{position:static;width:62px;height:62px;border:0;cursor:pointer;font:inherit;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.wa-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:1200;width:62px;height:62px;border:0;cursor:pointer;font:inherit;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .wa-float:hover{transform:scale(1.08)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 /* Admin */

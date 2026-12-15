@@ -229,7 +229,7 @@
       }
       var required = ["name", "email", "phone"];
       if (form.id === "quote-form") required = required.concat(["quantity", "destination"]);
-      if (form.id === "buyer-form") required = required.concat(["company", "country"]);
+      if (form.id === "buyer-form") required = required.concat(["country"]);
       if (form.id === "contact-form") required = ["name", "email"]; // phone optional on general contact (validated below if given)
       for (var i = 0; i < required.length; i++) {
         if (!data[required[i]]) { fail("Please complete all required fields marked * — we need real details to reply to you.", required[i]); return; }
@@ -240,7 +240,6 @@
       if (data.phone && (!/^\d+$/.test(phoneDigits) || phoneDigits.length < 9 || phoneDigits.length > 15)) { fail("Please enter a real phone / WhatsApp number including country code, e.g. +27 12 345 6789.", "phone"); return; }
       if (form.id === "buyer-form") {
         if (String(data.name || "").trim().split(/\s+/).filter(Boolean).length < 2) { fail("Please enter your FULL name — first and last name, e.g. Jordan Smith.", "name"); return; }
-        if ((data.company || "").length < 3) { fail("Please enter your real company name as registered.", "company"); return; }
         if ((data.country || "").length < 2) { fail("Please enter your country of company registration.", "country"); return; }
         if (!data.minerals || !data.minerals.length) { fail("Please tick at least one mineral you are interested in: Raw Gold Dust, Nuggets or Dore Bars.", "minerals"); return; }
         if (!fileObjs.length) { fail("Please attach at least one legal document — e.g. company registration certificate, valid ID, passport, driving licence or residence document (PDF/photo, max 10MB each).", "kyc"); return; }
@@ -273,7 +272,7 @@
       // Direct delivery: open WhatsApp with the full inquiry pre-filled so it arrives in the owner's
       // WhatsApp (+27 78 061 5983), with a mailto fallback to the company email. True server-side email
       // needs an activated form endpoint (see README "Form delivery").
-      var lines = ["Hello East Africa Mines Ltd, I have a new website inquiry (" + saved.ref + "):"];
+      var lines = ["Hello East Africa Gold Mines Ltd, I have a new website inquiry (" + saved.ref + "):"];
       Object.keys(data).forEach(function (k) {
         if (k === "type" || k === "files" || k === "website") return;
         var v = data[k]; if (v === "" || v == null) return;

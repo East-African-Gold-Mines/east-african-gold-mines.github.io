@@ -2,8 +2,8 @@
    SITE CONFIG — edit company details here (single place)
    ============================================================ */
 window.SITE_CONFIG = {
-  companyName: "East Africa Mines Ltd",
-  shortName: "EAST AFRICA MINES",
+  companyName: "East Africa Gold Mines Ltd",
+  shortName: "EAST AFRICA GOLD MINES",
   tagline: "Raw Gold • Direct Export",
   phoneDisplay: "+27 73 760 1467",
   phoneHref: "tel:+27737601467",
@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
   addressLines: ["Victoria Square,", "157 Victoria Road,", "Pietermaritzburg, 3201"],
   // Google Maps embed URL (replace with your office embed src):
   mapEmbed: "https://www.google.com/maps?q=Victoria+Square,+157+Victoria+Road,+Pietermaritzburg,+3201&output=embed",
-  copyrightName: "East Africa Mines Ltd",
+  copyrightName: "East Africa Gold Mines Ltd",
   // reCAPTCHA: paste your site key to enable; forms also have honeypot spam trap.
   recaptchaSiteKey: "",
 };
@@ -27,8 +27,8 @@ window.DEFAULT_MINERALS = [
   {
     id: "gold-au", name: "Raw Gold", symbol: "Au", category: "precious",
     label: "Alluvial Gold Dust & Natural Nuggets",
-    purity: "Unrefined raw gold — fineness per independent lot assay (typ. 92% – 98% Au)",
-    moq: "1 kg (parcels)",
+    purity: "Unrefined raw gold — 97%+ Au (fineness per independent lot assay)",
+    moq: "10 kg",
     form: "Alluvial gold dust / Natural raw gold nuggets", origin: "East Africa — verified mine sources",
     packaging: "Sealed tamper-evident pouches in security boxes, fully insured", hsCode: "7108.12",
     stock: "In Stock",
@@ -43,7 +43,7 @@ window.DEFAULT_MINERALS = [
   {
     id: "gold-dore", name: "Raw Gold Dore", symbol: "Au", category: "precious",
     label: "Unrefined Gold Dore Bars",
-    purity: "Unrefined dore — gold content per independent lot assay (typ. 85% – 96% Au)",
+    purity: "Unrefined dore — gold content per independent lot assay (typ. 97% – 100% Au)",
     moq: "10 kg",
     form: "Unrefined raw gold dore bars", origin: "East Africa — verified mine sources",
     packaging: "Sealed, tamper-evident security boxes", hsCode: "7108.12",

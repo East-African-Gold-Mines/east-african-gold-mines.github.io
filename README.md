@@ -1,4 +1,4 @@
-# East Africa Mines Ltd — Raw Gold Sales & Export Website
+# East Africa Gold Mines Ltd — Raw Gold Sales & Export Website
 
 Corporate multi-mineral sales website modeled on the layout of https://vnonegold.com/
 (7-item nav, full-width hero slider, split intro, mineral showcase, 3-column footer)
