@@ -18,8 +18,28 @@
     if (isMobileDevice()) return "https://api.whatsapp.com/send?phone=" + num + "&text=" + encodeURIComponent(text);
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
   }
+  // Smart WhatsApp open: on phones try the whatsapp:// app scheme FIRST (opens the app
+  // directly, no "Open app?" landing page); if the app didn't take over within ~2s
+  // (not installed / blocked), fall back to the web link. Desktop uses wa.me directly.
+  function openWhatsApp(text) {
+    var num = CFG.whatsappNumber || "";
+    if (!isMobileDevice()) { window.open(waUrlFor(text), "_blank", "noopener"); return; }
+    var appUrl = "whatsapp://send?phone=" + num + "&text=" + encodeURIComponent(text);
+    var done = false;
+    function onHide() { done = true; }
+    document.addEventListener("visibilitychange", function h() { if (document.hidden) { done = true; document.removeEventListener("visibilitychange", h); } });
+    try { window.location.href = appUrl; } catch (e) {}
+    setTimeout(function () { if (!done && document.visibilityState === "visible") window.location.href = waUrlFor(text); }, 2000);
+  }
   var waLinks = $$(".wa-link");
-  waLinks.forEach(function (a) { var t = a.getAttribute("data-text") || "Hello, I would like to enquire about your minerals."; a.href = waUrlFor(t); a.target = "_blank"; a.rel = "noopener"; });
+  waLinks.forEach(function (a) {
+    var t0 = a.getAttribute("data-text") || "Hello, I would like to enquire about your minerals.";
+    a.href = waUrlFor(t0); a.target = "_blank"; a.rel = "noopener";
+    if (isMobileDevice()) a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      openWhatsApp(a.getAttribute("data-text") || t0);
+    });
+  });
   var waToggle = $("#wa-toggle"), waWidget = $("#wa-widget");
   if (waToggle && waWidget) waToggle.addEventListener("click", function () {
     var open = waWidget.classList.toggle("open");
@@ -268,7 +288,7 @@
         "<a style='text-decoration:underline;font-weight:800' href='" + esc(waUrl) + "' target='_blank' rel='noopener'>Tap here if WhatsApp did not open →</a> " +
         "Or <a style='text-decoration:underline' href='" + esc(mailUrl) + "'>send by email</a> instead.";
       form.reset();
-      try { window.open(waUrl, "_blank", "noopener"); } catch (e) {}
+      openWhatsApp(text);
     });
   }
   $$(".lead-form").forEach(bindForm);
