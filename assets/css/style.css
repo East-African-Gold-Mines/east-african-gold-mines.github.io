@@ -26,9 +26,12 @@ section{padding:74px 0}
 .btn-dark{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1D1607;border-color:var(--gold)}
 .btn-dark:hover{background:var(--ink);color:var(--gold2)}
 /* Header */
-.topbar{background:#050D1A;color:#B9C9DE;font-size:12.5px;padding:7px 0;border-bottom:1px solid rgba(197,160,89,.45)}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.topbar a{color:var(--gold2);font-weight:700}
+.topbar{background:linear-gradient(90deg,#050D1A,#10294B 55%,#050D1A);color:#C9D6E8;font-size:13px;padding:9px 0;border-bottom:1px solid rgba(197,160,89,.55)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:6px 28px;flex-wrap:wrap}
+.topbar-address{font-weight:600;letter-spacing:.02em;color:#E7EEF8}
+.topbar-contacts{white-space:nowrap}
+.topbar a{color:var(--gold2);font-weight:800}
+.topbar a:hover{color:#fff}
 header.site-header{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,#081426,#0D2440 60%,#081426);box-shadow:0 2px 18px rgba(0,0,0,.35);border-bottom:2px solid var(--gold)}
 .navbar{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px}
@@ -239,4 +242,7 @@ footer a:hover{color:var(--gold2)}
   .form-card,.info-card{padding:22px 18px}
   .wa-opt{min-width:0;width:min(78vw,300px)}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .topbar .wrap{flex-direction:column;text-align:center;gap:3px}
+  .topbar-contacts{white-space:normal}
+  .topbar{font-size:12.5px}
 }

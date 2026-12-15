@@ -9,6 +9,7 @@
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   $$("[data-company]").forEach(function (el) { el.textContent = CFG.companyName || el.textContent; });
   $$("[data-address]").forEach(function (el) { if (CFG.addressLines) el.innerHTML = CFG.addressLines.map(esc).join("<br>"); });
+  $$("[data-address-inline]").forEach(function (el) { if (CFG.addressLines) el.textContent = CFG.addressLines.map(function (s) { return String(s).replace(/,$/, ""); }).join(", "); });
   $$("[data-phone]").forEach(function (el) { el.textContent = CFG.phoneDisplay; el.setAttribute("href", CFG.phoneHref); });
   $$("[data-email]").forEach(function (el) { el.textContent = CFG.email; el.setAttribute("href", "mailto:" + CFG.email); });
   function isMobileDevice() { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900); }
@@ -134,7 +135,7 @@
         '<table class="spec-table">' +
         row("Chemical Symbol", m.symbol) + row("Purity / Grade", m.purity) + row("Form", m.form) +
         row("Origin", m.origin) + row("Packaging", m.packaging) + row("HS Code", m.hsCode) +
-        row("Minimum Order Quantity", m.moq) + row("Stock Status", m.stock) + row("Incoterms", m.incoterms) +
+        row("Minimum Order Quantity", m.moq) + row("Stock Status", m.stock) +
         '</table>' +
         '<button type="button" class="btn btn-dark" id="dl-assay">Download Sample Assay Certificate (PDF)</button> ' +
         '<a class="btn btn-outline" href="minerals.html">Back to All Minerals</a>' +
@@ -153,15 +154,14 @@
   }
   function quoteFormHTML(m) {
     return '<form class="form-card lead-form" id="quote-form" novalidate><h3>Request Purchase Quote</h3>' +
-      '<p style="color:#888;font-size:13.5px">Pre-selected: <strong>' + esc(m.name) + '</strong>. We reply with a firm offer incl. assay &amp; freight.</p>' +
+      '<p style="color:#888;font-size:13.5px">Pre-selected: <strong>' + esc(m.name) + '</strong>. We reply with a firm offer incl. assay results.</p>' +
       '<label class="f">Mineral</label><select name="mineral" required>' + mineralOptions(m.id) + '</select>' +
       '<div class="form-row"><div><label class="f">Quantity</label><input type="text" name="quantity" placeholder="e.g. 25 MT" required></div>' +
-      '<div><label class="f">Destination Port / Airport</label><input type="text" name="destination" placeholder="e.g. Rotterdam" required></div></div>' +
+      '<div><label class="f">Your City / Country</label><input type="text" name="destination" placeholder="e.g. Johannesburg, South Africa" required></div></div>' +
       '<div class="form-row"><div><label class="f">Full Name</label><input type="text" name="name" required></div>' +
       '<div><label class="f">Company</label><input type="text" name="company"></div></div>' +
       '<div class="form-row"><div><label class="f">Email</label><input type="email" name="email" required></div>' +
       '<div><label class="f">Phone / WhatsApp</label><input type="tel" name="phone" required></div></div>' +
-      '<label class="f">Preferred Incoterms</label><select name="incoterms"><option>FOB</option><option>CIF</option><option>EXW</option></select>' +
       '<label class="f">Message</label><textarea name="message" placeholder="Target price basis, LOI details, timeline…"></textarea>' +
       honeypot() + submitRow("Submit Purchase Inquiry") + '</form>';
   }
@@ -174,7 +174,7 @@
   /* Sample assay certificate download (printable HTML saved as .html; print → PDF in browser) */
   function downloadAssay(m) {
     var html = "<!doctype html><html><head><meta charset='utf-8'><title>Sample Assay — " + esc(m.name) + "</title><style>body{font-family:Arial;padding:40px;color:#222}h1{color:#8a6d2f}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:10px;text-align:left}.sample{background:#fdf3d8;border:2px dashed #C5A059;padding:12px;font-weight:bold}</style></head><body>" +
-      "<p class='sample'>SAMPLE — FOR ILLUSTRATION ONLY. Real lot certificates are issued by the appointed independent laboratory (e.g. SGS / Alex Stewart) per shipment.</p>" +
+      "<p class='sample'>SAMPLE — FOR ILLUSTRATION ONLY. Real lot certificates are issued by the appointed independent laboratory (e.g. SGS / Alex Stewart) per lot.</p>" +
       "<h1>Certificate of Assay (Sample)</h1><p><strong>" + esc(CFG.companyName || "") + "</strong></p><table>" +
       "<tr><th>Mineral</th><td>" + esc(m.name) + " (" + esc(m.symbol) + ")</td></tr>" +
       "<tr><th>Commodity</th><td>" + esc(m.label) + "</td></tr>" +
@@ -182,7 +182,7 @@
       "<tr><th>Form</th><td>" + esc(m.form) + "</td></tr>" +
       "<tr><th>Origin</th><td>" + esc(m.origin) + "</td></tr>" +
       "<tr><th>HS Code</th><td>" + esc(m.hsCode) + "</td></tr></table>" +
-      "<p>Method: Independent pre-shipment sampling &amp; assay. Full lot-specific report accompanies every SPA shipment.</p>" +
+      "<p>Method: Independent sampling &amp; assay before sale. Full lot-specific report accompanies every contract.</p>" +
       "<script>window.print()<\/script></body></html>";
     var blob = new Blob([html], { type: "text/html" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob);

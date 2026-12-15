@@ -13,7 +13,6 @@ Original client brief saved in [`BRIEF.md`](BRIEF.md).
 | `company-introduction.html` | Mission, ICGLR / conflict-free compliance, Certificate of Origin, licensing |
 | `minerals.html` | Full catalog with category tabs |
 | `mineral-detail.html?id=gold-au` | Per-mineral gallery, specs table (purity, form, origin, packaging, HS code, MOQ), sample assay download, pre-filled quote form |
-| `export-logistics.html` | SGS/Alex Stewart assaying, packaging, FOB/CIF/EXW, freight |
 | `buyer-account-opening.html` | KYC onboarding: company, country, contact, minerals checkboxes, volume, Incoterms, document upload |
 | `news-photo-zone.html` | News grid + photo gallery |
 | `contact.html` | Google Map embed, phone/email/WhatsApp, general inquiry form |
@@ -46,7 +45,7 @@ This static build mirrors the requested WordPress structure 1:1 (same pages/nav/
 - Until then, this version is deployable as-is with zero hosting requirements beyond static files.
 
 ## Business scope guardrail
-All copy guides buyers to: browse inventory → open verified buyer account → submit inquiry/LOI → assay + SPA → insured FOB/CIF delivery.
+All copy guides buyers to: browse inventory → open verified buyer account → submit inquiry/LOI → assay + contract → payment & confirmation.
 No refining services, no public buying, no ROI/investment content.
 
 ## Form delivery — messages to WhatsApp / email
