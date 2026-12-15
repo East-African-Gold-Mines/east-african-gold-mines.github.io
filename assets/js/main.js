@@ -39,9 +39,9 @@
     waToggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
-  /* Theme switcher (4 themes, remembered per visitor) */
+  /* Theme switcher (2 themes, remembered per visitor) */
   function applyTheme(name) {
-    var valid = ["ivory-teal", "midnight", "sage", "wine"];
+    var valid = ["ivory-teal", "midnight"];
     if (valid.indexOf(name) < 0) name = "ivory-teal";
     document.body.dataset.theme = name;
     try { localStorage.setItem("eam_theme", name); } catch (e) {}

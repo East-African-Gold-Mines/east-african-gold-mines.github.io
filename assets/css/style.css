@@ -261,52 +261,6 @@ footer a:hover{color:var(--gold2)}
 .sw{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 .sw-ivory{background:linear-gradient(135deg,#F7F3EC 50%,#0C3B3A 50%)}
 .sw-midnight{background:linear-gradient(135deg,#0B1220 50%,#D4AF37 50%)}
-.sw-sage{background:linear-gradient(135deg,#ECEFE3 50%,#3F4A2E 50%)}
-.sw-wine{background:linear-gradient(135deg,#FBF4EC 50%,#5E2129 50%)}
-/* Sage Olive Cream */
-body[data-theme="sage"]{--ink:#2E3A24;--line:#DFE3CE;--soft:#ECEFE3;--grey:#6B6A58;color:#33301F;background:radial-gradient(900px 520px at 88% -5%,rgba(201,162,39,.10),transparent 60%),radial-gradient(950px 620px at -12% 22%,rgba(98,115,74,.14),transparent 62%),linear-gradient(180deg,#F8FAF2,#EFF2E4 50%,#ECEFE3)}
-body[data-theme="sage"] h1,body[data-theme="sage"] h2,body[data-theme="sage"] h3,body[data-theme="sage"] h2.section-title,body[data-theme="sage"] .logo-text strong,body[data-theme="sage"] .step h3{color:#2E3A24}
-body[data-theme="sage"] .topbar{background:linear-gradient(90deg,#2E3A24,#55663F 55%,#2E3A24)}
-body[data-theme="sage"] .nav-toggle{color:#2E3A24}
-body[data-theme="sage"] .dropdown,body[data-theme="sage"] nav.main-nav{background:#2E3A24}
-body[data-theme="sage"] .hero{background:#2E3A24}
-body[data-theme="sage"] .slide::before{background:linear-gradient(115deg,rgba(28,38,20,.90) 0%,rgba(46,58,36,.78) 48%,rgba(70,92,52,.55) 78%,rgba(169,130,47,.30) 100%)}
-body[data-theme="sage"] .slide::after{background:linear-gradient(180deg,transparent,#2E3A24)}
-body[data-theme="sage"] .minerals-band{background:linear-gradient(180deg,#ECEFE3,#F8FAF2)}
-body[data-theme="sage"] .workflow{background:linear-gradient(180deg,#55663F,#2E3A24)}
-body[data-theme="sage"] .stats-band{background:linear-gradient(120deg,#2E3A24,#62734A)}
-body[data-theme="sage"] .quick-bar{background:#2E3A24}
-body[data-theme="sage"] .quick-pill{color:#2E3A24}
-body[data-theme="sage"] .page-hero{background:linear-gradient(120deg,#FFFDF2,#ECEFE3)}
-body[data-theme="sage"] .page-hero h1{color:#2E3A24}
-body[data-theme="sage"] footer.site-footer{background:linear-gradient(180deg,#394A2A,#1E2812)}
-body[data-theme="sage"] .footer-bottom{background:#1E2812}
-body[data-theme="sage"] .hero-chip{background:rgba(46,58,36,.72)}
-body[data-theme="sage"] .wa-opt{background:#2E3A24}
-body[data-theme="sage"] .wa-opt:hover{background:#55663F}
-body[data-theme="sage"] .theme-toggle{background:#2E3A24}
-/* Wine Cream Gold */
-body[data-theme="wine"]{--ink:#3D2226;--line:#EADCD2;--soft:#F3E7DC;--grey:#6E5F5B;color:#33261F;background:radial-gradient(900px 520px at 88% -5%,rgba(201,162,39,.10),transparent 60%),radial-gradient(950px 620px at -12% 22%,rgba(124,46,58,.10),transparent 62%),linear-gradient(180deg,#FBF6F0,#F7EFE6 50%,#F3E7DC)}
-body[data-theme="wine"] h1,body[data-theme="wine"] h2,body[data-theme="wine"] h3,body[data-theme="wine"] h2.section-title,body[data-theme="wine"] .logo-text strong,body[data-theme="wine"] .step h3{color:#4A1A21}
-body[data-theme="wine"] .topbar{background:linear-gradient(90deg,#4A1A21,#7C2E3A 55%,#4A1A21)}
-body[data-theme="wine"] .nav-toggle{color:#4A1A21}
-body[data-theme="wine"] .dropdown,body[data-theme="wine"] nav.main-nav{background:#5E2129}
-body[data-theme="wine"] .hero{background:#5E2129}
-body[data-theme="wine"] .slide::before{background:linear-gradient(115deg,rgba(46,10,16,.90) 0%,rgba(62,18,25,.78) 48%,rgba(94,33,41,.55) 78%,rgba(169,130,47,.30) 100%)}
-body[data-theme="wine"] .slide::after{background:linear-gradient(180deg,transparent,#5E2129)}
-body[data-theme="wine"] .minerals-band{background:linear-gradient(180deg,#F3E7DC,#FBF6F0)}
-body[data-theme="wine"] .workflow{background:linear-gradient(180deg,#7C2E3A,#4A1A21)}
-body[data-theme="wine"] .stats-band{background:linear-gradient(120deg,#5E2129,#7C2E3A)}
-body[data-theme="wine"] .quick-bar{background:#5E2129}
-body[data-theme="wine"] .quick-pill{color:#4A1A21}
-body[data-theme="wine"] .page-hero{background:linear-gradient(120deg,#FFF9F2,#F3E7DC)}
-body[data-theme="wine"] .page-hero h1{color:#4A1A21}
-body[data-theme="wine"] footer.site-footer{background:linear-gradient(180deg,#5E2129,#2E0E13)}
-body[data-theme="wine"] .footer-bottom{background:#2E0E13}
-body[data-theme="wine"] .hero-chip{background:rgba(62,18,25,.72)}
-body[data-theme="wine"] .wa-opt{background:#5E2129}
-body[data-theme="wine"] .wa-opt:hover{background:#7C2E3A}
-body[data-theme="wine"] .theme-toggle{background:#5E2129}
 /* Midnight Navy Gold (dark theme) */
 body[data-theme="midnight"]{--gold:#D4AF37;--gold2:#E6C65C;--gold-dark:#C9A227;--ink:#EAF0F8;--line:#2C3E5C;--soft:#131E33;--grey:#AFC0D8;color:#EAF0F8;background:radial-gradient(900px 520px at 88% -5%,rgba(212,175,55,.14),transparent 60%),radial-gradient(950px 620px at -12% 22%,rgba(38,64,110,.35),transparent 62%),linear-gradient(180deg,#0D1626,#0B1220 45%,#070C15)}
 body[data-theme="midnight"] h1,body[data-theme="midnight"] h2,body[data-theme="midnight"] h3,body[data-theme="midnight"] h2.section-title{color:#fff}
@@ -365,6 +319,4 @@ body[data-theme="midnight"] .theme-opt{background:#101B2E;color:#EAF0F8;border-c
 .slide-inner h1{color:#fff !important}
 .workflow h2{color:#fff !important}
 .workflow .step h3{color:#fff !important}
-body[data-theme="sage"] .page-hero h1{color:#2E3A24 !important}
-body[data-theme="wine"] .page-hero h1{color:#4A1A21 !important}
 body[data-theme="midnight"] .page-hero h1{color:#fff !important}
