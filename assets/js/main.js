@@ -42,12 +42,12 @@
   /* Theme switcher (2 themes, remembered per visitor) */
   function applyTheme(name) {
     var valid = ["ivory-teal", "midnight"];
-    if (valid.indexOf(name) < 0) name = "ivory-teal";
+    if (valid.indexOf(name) < 0) name = "midnight";
     document.body.dataset.theme = name;
     try { localStorage.setItem("eam_theme", name); } catch (e) {}
     $$(".theme-opt").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-set-theme") === name); });
   }
-  try { applyTheme(localStorage.getItem("eam_theme") || "ivory-teal"); } catch (e) { applyTheme("ivory-teal"); }
+  try { applyTheme(localStorage.getItem("eam_theme") || "midnight"); } catch (e) { applyTheme("midnight"); }
   var themeToggle = $("#theme-toggle"), themeMenu = $("#theme-menu");
   if (themeToggle && themeMenu) {
     themeToggle.addEventListener("click", function () {
