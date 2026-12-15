@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Manage Minerals &amp; Inquiries | JOS Minerals</title>
+<meta name="description" content="No-code admin: add/remove minerals, update purity, MOQ and stock status, and view buyer inquiries.">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>Admin (demo) — final live site should move this behind real WordPress/server authentication.</span><span><a href="index.html">← Back to Website</a></span></div></div>
+
+<div class="admin-shell" id="login-box">
+  <div class="form-card" style="max-width:440px;margin:60px auto">
+    <h3>Admin Login</h3><p style="color:#888;font-size:13.5px">Default demo password: <strong>admin123</strong> — change in admin.html before launch.</p>
+    <form id="login-form"><label class="f">Password</label><input type="password" id="pw" required autocomplete="current-password">
+    <button class="btn btn-gold" style="margin-top:16px;width:100%" type="submit">Login</button>
+    <div class="form-msg" id="login-msg"></div></form>
+  </div>
+</div>
+
+<div class="admin-shell" id="admin-box" style="display:none">
+  <h2 style="text-transform:uppercase;font-size:26px">Manage <span style="color:var(--gold)">Minerals</span></h2>
+  <p style="color:#888;margin:8px 0 18px">Edit purity, MOQ, stock status and photo URL inline, then Save. Changes apply instantly site-wide (browser storage) — use Export JSON to back up / transfer to the live server.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+    <button class="btn btn-gold" id="export-btn" type="button">Export Minerals JSON</button>
+    <label class="btn btn-dark" style="cursor:pointer">Import JSON<input type="file" id="import-file" accept=".json" hidden></label>
+    <button class="btn btn-outline" style="color:#D4AF37;border-color:#C5A059" id="reset-btn" type="button">Reset to Defaults</button>
+    <button class="btn btn-outline" style="color:#D4AF37;border-color:#C5A059" id="logout-btn" type="button">Logout</button>
+  </div>
+  <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Mineral</th><th>Category</th><th>Purity / Grade</th><th>MOQ</th><th>Stock</th><th>Photo URL</th><th></th></tr></thead><tbody id="admin-rows"></tbody></table></div>
+
+  <h3 style="margin:38px 0 14px;text-transform:uppercase">Add New Mineral</h3>
+  <form class="form-card" id="add-form">
+    <div class="form-row">
+      <div><label class="f">Name *</label><input type="text" name="name" required placeholder="e.g. Raw Gold Nuggets"></div>
+      <div><label class="f">Symbol *</label><input type="text" name="symbol" required placeholder="Fe"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="f">Label / Form Short</label><input type="text" name="label" placeholder="62% Fe concentrate"></div>
+      <div><label class="f">Category</label><select name="category"><option value="precious" selected>Raw Gold (Au)</option></select></div>
+    </div>
+    <div class="form-row">
+      <div><label class="f">Purity / Grade</label><input type="text" name="purity" placeholder="62% Fe"></div>
+      <div><label class="f">MOQ</label><input type="text" name="moq" placeholder="25 MT"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="f">Form</label><input type="text" name="form" placeholder="Concentrate"></div>
+      <div><label class="f">Origin</label><input type="text" name="origin"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="f">Packaging</label><input type="text" name="packaging" placeholder="Bulk bags in containers"></div>
+      <div><label class="f">HS Code</label><input type="text" name="hsCode"></div>
+    </div>
+    <div class="form-row">
+      <div><label class="f">Stock Status</label><select name="stock"><option>In Stock</option><option>Limited — monthly lots</option><option>By enquiry</option><option>Out of Stock</option></select></div>
+      <div><label class="f">Incoterms</label><input type="text" name="incoterms" value="FOB / CIF destination port"></div>
+    </div>
+    <label class="f">Photo URL</label><input type="text" name="image" placeholder="https://… (or leave blank for placeholder)">
+    <label class="f">Description</label><textarea name="description"></textarea>
+    <button class="btn btn-gold" style="margin-top:16px" type="submit">Add Mineral</button>
+    <div class="form-msg" id="add-msg"></div>
+  </form>
+
+  <h3 style="margin:38px 0 14px;text-transform:uppercase">Buyer Inquiries (<span id="inq-count">0</span>)</h3>
+  <p style="color:#888;font-size:13.5px;margin-bottom:12px">Inquiries submitted on this browser. On the live server, connect forms to email/CRM/WordPress so inquiries arrive centrally.</p>
+  <div id="inq-list"></div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script>
+(function(){
+  var ADMIN_PASSWORD = "admin123"; // TODO: change before launch; ideally server-side auth only.
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function $(s){return document.querySelector(s);}
+  function loggedIn(){try{return sessionStorage.getItem("jm_admin")==="1";}catch(e){return false;}}
+  function show(){ $("#login-box").style.display=loggedIn()?"none":"block"; $("#admin-box").style.display=loggedIn()?"block":"none"; if(loggedIn()){renderRows();renderInquiries();} }
+  $("#login-form").addEventListener("submit",function(e){e.preventDefault();
+    if($("#pw").value===ADMIN_PASSWORD){try{sessionStorage.setItem("jm_admin","1");}catch(err){} show();}
+    else{var m=$("#login-msg");m.className="form-msg err";m.textContent="Incorrect password.";}});
+  $("#logout-btn").addEventListener("click",function(){try{sessionStorage.removeItem("jm_admin");}catch(e){} show();});
+
+  function renderRows(){
+    var list=getMinerals();
+    $("#admin-rows").innerHTML=list.map(function(m,i){
+      return "<tr data-i='"+i+"'><td><strong>"+esc(m.name)+"</strong> ("+esc(m.symbol)+")<br><small style='color:#888'>"+esc(m.id)+"</small></td>"+
+      "<td>"+esc((window.CATEGORY_LABELS||{})[m.category]||m.category)+"</td>"+
+      "<td><input type='text' data-f='purity' value=\""+esc(m.purity)+"\" style='min-width:150px'></td>"+
+      "<td><input type='text' data-f='moq' value=\""+esc(m.moq)+"\"></td>"+
+      "<td><select data-f='stock'>"+["In Stock","Limited — monthly lots","By enquiry","Out of Stock"].map(function(s){return "<option"+(s===m.stock?" selected":"")+">"+esc(s)+"</option>";}).join("")+"</select></td>"+
+      "<td><input type='text' data-f='image' value=\""+esc(m.image)+"\" style='min-width:170px'></td>"+
+      "<td style='white-space:nowrap'><button type='button' class='mini-btn save'>Save</button> <button type='button' class='mini-btn danger del'>Delete</button></td></tr>";
+    }).join("") || "<tr><td colspan='7'>No minerals yet.</td></tr>";
+    Array.prototype.forEach.call(document.querySelectorAll("#admin-rows tr"),function(tr){
+      var i=+tr.getAttribute("data-i"); if(isNaN(i))return;
+      tr.querySelector(".save").addEventListener("click",function(){
+        var list2=getMinerals(); tr.querySelectorAll("[data-f]").forEach(function(inp){list2[i][inp.getAttribute("data-f")]=inp.value;});
+        saveMinerals(list2); renderRows(); alert("Saved: "+list2[i].name+" updated.");
+      });
+      tr.querySelector(".del").addEventListener("click",function(){
+        if(!confirm("Delete this mineral?"))return;
+        var list2=getMinerals(); list2.splice(i,1); saveMinerals(list2); renderRows();
+      });
+    });
+  }
+  $("#add-form").addEventListener("submit",function(e){e.preventDefault();
+    var f=e.target, d={};
+    Array.prototype.forEach.call(f.elements,function(el){if(el.name)d[el.name]=el.value.trim();});
+    d.id=(d.name||"mineral").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36);
+    d.gallery=[d.image||("https://picsum.photos/seed/"+d.id+"/1200/800")];
+    if(!d.image)d.image=d.gallery[0];
+    var list=getMinerals(); list.push(d); saveMinerals(list); f.reset(); renderRows();
+    var m=$("#add-msg"); m.className="form-msg ok"; m.textContent="✓ Mineral added — view it in Raw Gold.";
+  });
+  $("#export-btn").addEventListener("click",function(){
+    var blob=new Blob([JSON.stringify(getMinerals(),null,2)],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="minerals.json";document.body.appendChild(a);a.click();a.remove();
+  });
+  $("#import-file").addEventListener("change",function(e){
+    var file=e.target.files[0]; if(!file)return;
+    var r=new FileReader(); r.onload=function(){try{var data=JSON.parse(r.result); if(Array.isArray(data)){saveMinerals(data);renderRows();alert("Imported "+data.length+" minerals.");}}catch(err){alert("Invalid JSON file.");}};
+    r.readAsText(file); e.target.value="";
+  });
+  $("#reset-btn").addEventListener("click",function(){if(confirm("Reset catalog to defaults?")){saveMinerals(window.DEFAULT_MINERALS.slice());renderRows();}});
+  function renderInquiries(){
+    var all=getInquiries(); $("#inq-count").textContent=all.length;
+    $("#inq-list").innerHTML=all.length?all.map(function(x){
+      return "<div class='info-card' style='margin-bottom:14px'><strong>"+esc(x.ref||"")+"</strong> · "+esc(x.at||"")+" · "+esc(x.type||"")+
+      "<br><strong>"+esc(x.name||"")+"</strong> "+esc(x.company||"")+" — "+esc(x.email||"")+" "+esc(x.phone||"")+
+      "<br>"+esc(x.mineral||"")+" "+esc(x.quantity||"")+" "+esc(x.destination||"")+" "+esc(x.incoterms||"")+
+      (x.minerals?"<br>Minerals: "+esc([].concat(x.minerals).join(", ")):"")+
+      (x.files&&x.files.length?"<br>Files: "+esc(x.files.join(", ")):"")+
+      (x.message?"<br>"+esc(x.message):"")+"</div>";
+    }).join(""):"<p style='color:#888'>No inquiries yet.</p>";
+  }
+  show();
+})();
+</script>
+</body></html>
