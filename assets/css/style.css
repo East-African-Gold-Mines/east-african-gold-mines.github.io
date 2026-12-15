@@ -2,7 +2,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#EAF0F8;background:radial-gradient(900px 520px at 88% -5%,rgba(212,175,55,.20),transparent 60%),radial-gradient(950px 620px at -12% 22%,rgba(51,105,170,.38),transparent 62%),radial-gradient(760px 520px at 112% 68%,rgba(212,175,55,.10),transparent 60%),linear-gradient(180deg,#0C2242 0%,#0A1931 45%,#071222 100%);background-attachment:fixed;line-height:1.65;overflow-x:hidden;overflow-x:clip}
-h1,h2,h3{color:#fff}
+h1,h2,h3{color:#fff;overflow-wrap:break-word}
 .info-card h3,.form-card h3,.news-body h3,.mineral-body h3{color:var(--ink)}
 .split p{color:#D5DEEC !important}
 .check-list li{color:#D5DEEC !important}
@@ -29,7 +29,8 @@ section{padding:74px 0}
 .topbar{background:linear-gradient(90deg,#050D1A,#10294B 55%,#050D1A);color:#C9D6E8;font-size:13px;padding:9px 0;border-bottom:1px solid rgba(197,160,89,.55)}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:6px 28px;flex-wrap:wrap}
 .topbar-address{font-weight:600;letter-spacing:.02em;color:#E7EEF8}
-.topbar-contacts{white-space:nowrap}
+.topbar-address{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.topbar-contacts{white-space:nowrap;min-width:0;max-width:100%}
 .topbar a{color:var(--gold2);font-weight:800}
 .topbar a:hover{color:#fff}
 header.site-header{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,#081426,#0D2440 60%,#081426);box-shadow:0 2px 18px rgba(0,0,0,.35);border-bottom:2px solid var(--gold)}
@@ -226,7 +227,7 @@ footer a:hover{color:var(--gold2)}
   .mineral-grid,.news-grid,.cards-3,.gallery-grid,.steps,.form-row,.check-grid{grid-template-columns:1fr}
   .footer-main{grid-template-columns:1fr}
   .hero{min-height:100svh}
-  .slide-inner{padding:76px 14px 70px}
+  .slide-inner{width:100%;padding:76px 14px 70px}
   .slide-inner h1{font-size:33px}
   .slide-inner p{font-size:16px}
   .hero-arrow{display:none}
@@ -242,7 +243,9 @@ footer a:hover{color:var(--gold2)}
   .form-card,.info-card{padding:22px 18px}
   .wa-opt{min-width:0;width:min(78vw,300px)}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .topbar .wrap{flex-direction:column;text-align:center;gap:3px}
-  .topbar-contacts{white-space:normal}
+  .topbar .wrap{flex-direction:column;align-items:stretch;text-align:center;gap:3px}
+  .topbar-address,.topbar-contacts{white-space:normal;overflow-wrap:anywhere;text-align:center}
+  .logo-img{width:48px;height:48px}
+  .logo-text strong{font-size:15px}
   .topbar{font-size:12.5px}
 }
