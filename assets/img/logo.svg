@@ -6,8 +6,8 @@
       <stop offset="1" stop-color="#8A6D2F"/>
     </linearGradient>
     <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#16345C"/>
-      <stop offset="1" stop-color="#081426"/>
+      <stop offset="0" stop-color="#14504C"/>
+      <stop offset="1" stop-color="#0C3B3A"/>
     </linearGradient>
   </defs>
   <!-- Shield -->
@@ -16,8 +16,8 @@
   <!-- Gem / crystal -->
   <g stroke-linejoin="round">
     <polygon points="100,34 124,56 100,80 76,56" fill="url(#gold)"/>
-    <polyline points="76,56 124,56" fill="none" stroke="#081426" stroke-opacity=".35" stroke-width="2"/>
-    <polyline points="100,34 100,80" fill="none" stroke="#081426" stroke-opacity=".35" stroke-width="2"/>
+    <polyline points="76,56 124,56" fill="none" stroke="#0C3B3A" stroke-opacity=".35" stroke-width="2"/>
+    <polyline points="100,34 100,80" fill="none" stroke="#0C3B3A" stroke-opacity=".35" stroke-width="2"/>
     <polygon points="100,34 112,45 100,52 88,45" fill="#FFF3C4" fill-opacity=".9"/>
   </g>
   <!-- Mountain peaks -->
