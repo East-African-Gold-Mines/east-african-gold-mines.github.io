@@ -39,6 +39,31 @@
     waToggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
+  /* Theme switcher (4 themes, remembered per visitor) */
+  function applyTheme(name) {
+    var valid = ["ivory-teal", "midnight", "sage", "wine"];
+    if (valid.indexOf(name) < 0) name = "ivory-teal";
+    document.body.dataset.theme = name;
+    try { localStorage.setItem("eam_theme", name); } catch (e) {}
+    $$(".theme-opt").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-set-theme") === name); });
+  }
+  try { applyTheme(localStorage.getItem("eam_theme") || "ivory-teal"); } catch (e) { applyTheme("ivory-teal"); }
+  var themeToggle = $("#theme-toggle"), themeMenu = $("#theme-menu");
+  if (themeToggle && themeMenu) {
+    themeToggle.addEventListener("click", function () {
+      var willOpen = themeMenu.hidden;
+      themeMenu.hidden = !willOpen;
+      themeToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+    $$(".theme-opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        applyTheme(b.getAttribute("data-set-theme"));
+        themeMenu.hidden = true;
+        themeToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
   /* Mobile nav */
   var toggle = $(".nav-toggle"), nav = $(".main-nav");
   if (toggle && nav) toggle.addEventListener("click", function () { nav.classList.toggle("open"); });
