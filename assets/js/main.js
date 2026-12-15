@@ -161,7 +161,7 @@
       '<div class="form-row"><div><label class="f">Full Name</label><input type="text" name="name" required></div>' +
       '<div><label class="f">Company</label><input type="text" name="company"></div></div>' +
       '<div class="form-row"><div><label class="f">Email</label><input type="email" name="email" required></div>' +
-      '<div><label class="f">Phone / WhatsApp</label><input type="tel" name="phone" required></div></div>' +
+      '<div><label class="f">Phone / WhatsApp *</label><input type="tel" name="phone" required placeholder="+27 …"></div></div>' +
       '<label class="f">Message</label><textarea name="message" placeholder="Target price basis, LOI details, timeline…"></textarea>' +
       honeypot() + submitRow("Submit Purchase Inquiry") + '</form>';
   }
@@ -196,27 +196,60 @@
       e.preventDefault();
       var msg = $(".form-msg", form);
       if ($('[name="website"]', form) && $('[name="website"]', form).value) return; // honeypot
-      var data = {}, files = [];
+      var data = {}, files = [], fileObjs = [];
       $$("input,select,textarea", form).forEach(function (el) {
         if (!el.name) return;
         if (el.type === "checkbox") { if (el.checked) (data[el.name] = data[el.name] || []).push(el.value); }
-        else if (el.type === "file") { files = Array.prototype.map.call(el.files || [], function (f) { return f.name; }); }
+        else if (el.type === "file") { fileObjs = Array.prototype.slice.call(el.files || []); files = fileObjs.map(function (f) { return f.name; }); }
         else data[el.name] = el.value.trim();
       });
-      var required = ["name", "email"];
+      function fail(text, fieldName) {
+        msg.className = "form-msg err"; msg.textContent = text;
+        if (fieldName) { var ff = $('[name="' + fieldName + '"]', form); if (ff) ff.focus(); }
+      }
+      var required = ["name", "email", "phone"];
       if (form.id === "quote-form") required = required.concat(["quantity", "destination"]);
       if (form.id === "buyer-form") required = required.concat(["company", "country"]);
+      if (form.id === "contact-form") required = ["name", "email"]; // phone optional on general contact (validated below if given)
       for (var i = 0; i < required.length; i++) {
-        if (!data[required[i]]) {
-          msg.className = "form-msg err"; msg.textContent = "Please complete the required fields (highlighted inquiry details).";
-          var f = $('[name="' + required[i] + '"]', form); if (f) f.focus(); return;
+        if (!data[required[i]]) { fail("Please complete all required fields marked * — we need real details to reply to you.", required[i]); return; }
+      }
+      if ((data.name || "").replace(/\s/g, "").length < 3 || !/[A-Za-z]/.test(data.name || "")) { fail("Please enter your real full name (at least 3 characters).", "name"); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "")) { fail("Please enter a valid email address, e.g. you@company.com — we will reply to this email.", "email"); return; }
+      var phoneDigits = String(data.phone || "").replace(/[\s+\-()]/g, "");
+      if (data.phone && (!/^\d+$/.test(phoneDigits) || phoneDigits.length < 9 || phoneDigits.length > 15)) { fail("Please enter a real phone / WhatsApp number including country code, e.g. +27 12 345 6789.", "phone"); return; }
+      if (form.id === "buyer-form") {
+        if ((data.company || "").length < 3) { fail("Please enter your real company name as registered.", "company"); return; }
+        if ((data.country || "").length < 2) { fail("Please enter your country of company registration.", "country"); return; }
+        if (!data.minerals || !data.minerals.length) { fail("Please tick at least one mineral you are interested in: Raw Gold Dust, Nuggets or Dore Bars.", "minerals"); return; }
+        if (!fileObjs.length) { fail("Please attach your KYC document(s) — company registration / company documents (PDF or photo, max 10MB each).", "kyc"); return; }
+        for (var fi = 0; fi < fileObjs.length; fi++) {
+          var fo = fileObjs[fi];
+          if (!/\.(pdf|jpg|jpeg|png|doc|docx)$/i.test(fo.name)) { fail("Document '" + fo.name + "' is not allowed — please attach PDF, JPG, PNG or DOC files.", "kyc"); return; }
+          if (fo.size > 10 * 1024 * 1024) { fail("Document '" + fo.name + "' is larger than 10MB — please compress or send a smaller photo/PDF.", "kyc"); return; }
         }
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "")) {
-        msg.className = "form-msg err"; msg.textContent = "Please enter a valid email address."; return;
+      if (form.id === "quote-form") {
+        var qm = String(data.quantity || "").replace(/,/g, "").match(/(\d+(?:\.\d+)?)/);
+        if (!qm || parseFloat(qm[1]) <= 0) { fail("Please enter a valid quantity, e.g. 25 kg or 2 MT.", "quantity"); return; }
+        if ((data.destination || "").length < 3) { fail("Please enter your city / country.", "destination"); return; }
       }
+      if (data.website_company && !/^[^\s]+\.[^\s]+$/.test(String(data.website_company).replace(/^https?:\/\//i, ""))) { fail("Company website looks incorrect — please enter a valid website or leave it blank.", "website_company"); return; }
       data.type = form.id; data.files = files;
       var saved = saveInquiry(data);
+      // Email a copy automatically to the seller via FormSubmit AJAX (gyanijordan@gmail.com).
+      // First-ever submission triggers ONE activation email to that inbox — after the owner clicks
+      // "Activate Form", copies arrive silently. WhatsApp (below) always delivers instantly regardless.
+      try {
+        var payload = { _subject: "New website inquiry " + saved.ref + " (" + form.id + ")", ref: saved.ref };
+        Object.keys(data).forEach(function (k) { if (k !== "website") payload[k] = Array.isArray(data[k]) ? data[k].join(", ") : data[k]; });
+        if (files.length) payload.documents = files.join(", ") + " — buyer will resend the document files on WhatsApp";
+        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CFG.email || ""), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      } catch (e) {}
       // Direct delivery: open WhatsApp with the full inquiry pre-filled so it arrives in the owner's
       // WhatsApp (+27 78 061 5983), with a mailto fallback to the company email. True server-side email
       // needs an activated form endpoint (see README "Form delivery").
@@ -231,7 +264,7 @@
       var waUrl = waUrlFor(text);
       var mailUrl = "mailto:" + (CFG.email || "") + "?subject=" + encodeURIComponent("Website inquiry " + saved.ref) + "&body=" + encodeURIComponent(text);
       msg.className = "form-msg ok";
-      msg.innerHTML = "✓ Thank you! Your inquiry <strong>" + esc(saved.ref) + "</strong> is ready — opening WhatsApp to send it directly to us. " +
+      msg.innerHTML = "✓ Thank you! Your inquiry <strong>" + esc(saved.ref) + "</strong> is ready — opening WhatsApp to send it directly to us, and we also email a copy to gyanijordan@gmail.com. " +
         "<a style='text-decoration:underline;font-weight:800' href='" + esc(waUrl) + "' target='_blank' rel='noopener'>Tap here if WhatsApp did not open →</a> " +
         "Or <a style='text-decoration:underline' href='" + esc(mailUrl) + "'>send by email</a> instead.";
       form.reset();

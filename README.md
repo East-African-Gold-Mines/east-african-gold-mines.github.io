@@ -54,7 +54,11 @@ Forms work on a static host with **no server** as follows (implemented in `asset
    addressed to the company number in `SITE_CONFIG.whatsappNumber` (+27 78 061 5983) — the visitor taps
    Send and the message arrives **directly in the company's WhatsApp**. A tap-link is shown if the popup is blocked.
 2. A "send by email" mailto fallback to `SITE_CONFIG.email` (gyanijordan@gmail.com) is shown with the same text pre-filled.
-3. True silent server-side email (visitor never sees WhatsApp/mail app) needs an activated form endpoint, e.g.:
+3. True silent server-side email **is wired via FormSubmit AJAX** (in `assets/js/main.js`): every valid form
+   POSTs a copy to gyanijordan@gmail.com in the background while WhatsApp also opens.
+   **Owner one-time task:** the first submission triggers a FormSubmit activation email to gyanijordan@gmail.com —
+   click **Activate Form** in that email; after that, copies arrive automatically. Until activation, WhatsApp (option 1) is the reliable channel.
+   Alternatives if preferred:
    - **FormSubmit.co** (free): change each form to `action="https://formsubmit.co/gyanijordan@gmail.com" method="POST"`
      and remove the JS `preventDefault` handler — the owner must click the activation email FormSubmit sends first time; or
    - **Web3Forms / Netlify Forms / a small PHP mail script / WordPress form plugin** with your domain email + SMTP.
