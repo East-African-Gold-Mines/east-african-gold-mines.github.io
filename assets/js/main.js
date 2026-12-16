@@ -192,12 +192,10 @@
   }
   function quoteFormHTML(m) {
     return '<form class="form-card lead-form" id="quote-form" novalidate><h3>Request Purchase Quote</h3>' +
-      '<p style="color:#888;font-size:13.5px">Pre-selected: <strong>' + esc(m.name) + '</strong>. We reply with a firm offer incl. assay results.</p>' +
       '<label class="f">Mineral</label><select name="mineral" required>' + mineralOptions(m.id) + '</select>' +
       '<div class="form-row"><div><label class="f">Quantity</label><input type="text" name="quantity" placeholder="e.g. 25 MT" required></div>' +
       '<div><label class="f">Your City / Country</label><input type="text" name="destination" placeholder="e.g. Johannesburg, South Africa" required></div></div>' +
-      '<div class="form-row"><div><label class="f">Full Name</label><input type="text" name="name" required></div>' +
-      '<div><label class="f">Company</label><input type="text" name="company"></div></div>' +
+      '<div><label class="f">Full Name</label><input type="text" name="name" required></div>' +
       '<div class="form-row"><div><label class="f">Email</label><input type="email" name="email" required></div>' +
       '<div><label class="f">Phone / WhatsApp *</label><input type="tel" name="phone" required placeholder="+27 …"></div></div>' +
       '<label class="f">Message</label><textarea name="message" placeholder="Target price basis, LOI details, timeline…"></textarea>' +
