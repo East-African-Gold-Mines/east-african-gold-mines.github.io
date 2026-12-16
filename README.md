@@ -74,6 +74,9 @@ Forms work on a static host with **no server** as follows (implemented in `asset
   **not** photos of this company's own mine. Send the company's own site/lot photos to replace them 1:1.
 
 ## GitHub
-Repo: https://github.com/rejisi-elaguha/East-african-mines-ltd.git
-To publish as a website: repo **Settings → Pages → Deploy from branch → main / (root)**; the site then serves at
-https://rejisi-elaguha.github.io/East-african-mines-ltd/ (forms-to-WhatsApp work there; server email still needs an endpoint above).
+Live site (organisation repo, GitHub Pages from `main` / root):
+**https://east-african-gold-mines.github.io/**
+Repo: https://github.com/East-African-Gold-Mines/east-african-gold-mines.github.io
+Older mirror repo: https://github.com/rejisi-elaguha/East-african-mines-ltd.git
+(forms-to-WhatsApp work on the live site; server email needs the activated endpoint above).
+Push updates to both remotes (`origin` and `orgsite2`) to keep both copies in sync; Pages redeploys automatically.
